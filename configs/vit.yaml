@@ -1,0 +1,17 @@
+# Раздел model отличается у двух моделей, остальные условия одинаковы.
+model:
+  name: vit
+  size: base          # ViT-B/16
+  image_size: 512
+  pretrained: true    # веса ImageNet из torchvision
+data:
+  root: data/sen1floods11
+  sensor: s1          # s1 | s2 | s1s2
+  norm: global        # global | per_chip
+train:
+  epochs: 60
+  batch_size: 4
+  lr: 1.0e-4
+  weight_decay: 1.0e-2
+  patience: 12        # остановка, если IoU на валидации не растёт
+  workers: 2
